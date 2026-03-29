@@ -51,10 +51,6 @@ class Artifact(Base):
     embedding: Mapped[list | None] = mapped_column(Vector(settings.embedding_dim))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
 
-    # relationships
-    outgoing: Mapped[list[Connection]] = relationship(
-        "Connection", foreign_keys="Connection.source_artifact_id", back_populates="source_artifact", lazy="selectin"
-    )
 
     @property
     def has_embedding(self) -> bool:
@@ -77,10 +73,6 @@ class Connection(Base):
     dimensions: Mapped[dict] = mapped_column(JSONB, default=dict)  # top contributing dims
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
 
-    source_artifact: Mapped[Artifact] = relationship(
-        "Artifact", foreign_keys=[source_artifact_id], back_populates="outgoing"
-    )
-    target_artifact: Mapped[Artifact] = relationship("Artifact", foreign_keys=[target_artifact_id])
 
 
 class Job(Base):

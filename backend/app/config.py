@@ -11,6 +11,7 @@ class Settings(BaseSettings):
 
     spotify_client_id: str = ""
     spotify_client_secret: str = ""
+    anthropic_api_key: str = ""
 
     sbert_model: str = "all-MiniLM-L6-v2"
     clip_model: str = "ViT-B/32"

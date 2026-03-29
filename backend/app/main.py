@@ -38,18 +38,18 @@ app.add_middleware(
 from app.api.artifacts import router as artifacts_router
 from app.api.graph import router as graph_router
 from app.api.ws import router as ws_router
+from app.api.discover import router as discover_router
 
 app.include_router(artifacts_router, prefix="/api")
 app.include_router(graph_router, prefix="/api")
+app.include_router(discover_router, prefix="/api")
 app.include_router(ws_router)
 
 
 @app.get("/api/health")
 async def health():
+    from sqlalchemy import text
     from app.db import engine
     async with engine.connect() as conn:
         await conn.execute(text("SELECT 1"))
     return {"status": "ok"}
-
-
-from sqlalchemy import text
